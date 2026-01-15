@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathKids Lite</title>
+    <style>
+        body { font-family: 'Comic Sans MS', sans-serif; background: #f0fdfa; text-align: center; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        #app { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 90%; max-width: 350px; }
+        .hidden { display: none; }
+        button { background: #4ecdc4; border: none; padding: 12px; margin: 8px; border-radius: 15px; color: white; width: 80%; font-size: 1.1rem; cursor: pointer; }
+        .opt { background: #ffe66d; color: #333; }
+        #visual { font-size: 4rem; margin: 15px 0; }
+        #score { color: #ff6b6b; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="m">
+        <h1>🎮 MathQuest</h1>
+        <button onclick="start(2)">0-3 Thn</button>
+        <button onclick="start(5)">3-6 Thn</button>
+        <button onclick="start(8)">6-9 Thn</button>
+        <button onclick="start(11)">9-12 Thn</button>
+    </div>
+
+    <div id="g" class="hidden">
+        <div id="score">Skor: 0</div>
+        <div id="visual">❓</div>
+        <div id="q">Berapa?</div>
+        <div id="opts"></div>
+        <button onclick="location.reload()" style="background:#ccc; margin-top:20px">Keluar</button>
+    </div>
+</div>
+
+<script>
+    let age, score = 0, ans;
+    const $ = id => document.getElementById(id);
+
+    function start(a) { age = a; $('m').className = 'hidden'; $('g').className = ''; gen(); }
+
+    function gen() {
+        let v = $('visual'), q = $('q'), o = $('opts'), opts = [];
+        o.innerHTML = '';
+        let n1 = Math.floor(Math.random() * 10) + 1, n2 = Math.floor(Math.random() * 5) + 1;
+
+        if (age <= 3) { ans = n1; v.innerText = "🔢 "+n1; q.innerText = "Ingat angkanya!"; } 
+        else if (age <= 6) { ans = n2; v.innerText = "🍎".repeat(n2); q.innerText = "Hitung apelnya!"; } 
+        else if (age <= 9) { ans = n1 + n2; v.innerText = `${n1} + ${n2}`; q.innerText = "Hasilnya?"; } 
+        else { ans = n1 * n2; v.innerText = `${n1} x ${n2}`; q.innerText = "Hasilnya?"; }
+
+        opts = [ans, ans + 1, ans - 1].sort(() => Math.random() - 0.5);
+        opts.forEach(val => {
+            let b = document.createElement('button');
+            b.className = 'opt'; b.innerText = val;
+            b.onclick = () => { 
+                if(val == ans) { score += 10; alert("✨ Hebat!"); } 
+                else { alert("❌ Ops!"); }
+                $('score').innerText = "Skor: " + score; gen();
+            };
+            o.appendChild(b);
+        });
+    }
+</script>
+</body>
+</html>
